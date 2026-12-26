@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="img/logo.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Profile Dropdown */
+    .profile-wrapper {
+      position: relative;
+    }
+    .profile-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      min-width: 230px;
+      z-index: 999;
+      overflow: hidden;
+      animation: fadeDown 0.2s ease;
+    }
+    .profile-dropdown.open { display: block; }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .dropdown-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: #f8faff;
+    }
+    .dropdown-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #2563EB;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .dropdown-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1e293b;
+      margin: 0;
+    }
+    .dropdown-email {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin: 2px 0 0;
+    }
+    .dropdown-divider {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 0;
+    }
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      font-size: 0.875rem;
+      color: #334155;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .dropdown-item:hover { background: #f1f5f9; }
+    .dropdown-item.logout { color: #dc2626; }
+    .dropdown-item.logout:hover { background: #fef2f2; }
+    .dropdown-item i { width: 16px; text-align: center; }
+  </style>
+  <title>SalvaMedic - Innovation Clinic</title>
+<link rel="stylesheet" href="css/demo-mobile.css">
+<script src="js/demo.js"></script>
+</head>
+<body>
+
+<section id="home">
+  <header class="header">
+    <div class="nav-container">
+      <div class="logo">
+        <img src="img/logo.jpg" alt="SalvaMedic Logo">
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="pages/booking/book_appointment.html">Book</a></li>
+          <li><a href="pages/about/about.html">About Us</a></li>
+          <li><a href="pages/services/services.html">Services</a></li>
+          <li><a href="pages/doctors/doctors.html">Doctors</a></li>
+          <li><a href="pages/contact/index.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <!-- <button class="icon-btn">
+          <i class="fa-solid fa-phone"></i>
+        </button>
+        <button class="icon-btn">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button> -->
+        
+          <div class="profile-wrapper" id="profileWrap" style="display:none">
+            <button class="icon-btn profile" id="profileBtn">
+              <i class="fa-solid fa-user"></i>
+            </button>
+            <div class="profile-dropdown" id="profileDropdown">
+              <div class="dropdown-info">
+                <div class="dropdown-avatar"><i class="fa-solid fa-user"></i></div>
+                <div>
+                  <p class="dropdown-name" id="ddName"></p>
+                  <p class="dropdown-email" id="ddEmail"></p>
+                </div>
+              </div>
+              <hr class="dropdown-divider">
+              <a href="pages/patient/dashboard.html" class="dropdown-item">
+                <i class="fa-solid fa-th-large"></i> My Dashboard
+              </a>
+              <a href="pages/booking/book_appointment.html" class="dropdown-item">
+                <i class="fa-solid fa-calendar-check"></i> Book Appointment
+              </a>
+              <a href="pages/auth/logout.html" class="dropdown-item logout">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+              </a>
+            </div>
+          </div>
+        
+          <button class="icon-btn profile" id="loginBtn">
+            <a href="pages/auth/login.html" style="color:white">
+              <i class="fa-solid fa-user"></i>
+            </a>
+          </button>
+        
+      </div>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="hero-content">
+      <div class="hero-left">
+        <h1 class="hero-title text-primary">
+          Innovation<br>
+          <span class="clinic-text">Clinic</span>
+        </h1>
+        <p class="hero-subtitle">
+          We treat <span class="highlight">not only symptoms</span><br>
+          we care <span class="highlight">about each person.</span>
+        </p>
+        <a href="pages/doctors/doctors.html" class="btn-primary">Find Doctor</a>
+      </div>
+
+      <div class="hero-center">
+        <img src="img/doctor.png" alt="Medical Professional" class="hero-image">
+        <div class="feature-badge badge-reliability">
+          <span class="badge-label">Reliability</span>
+        </div>
+        <div class="feature-badge badge-experience">
+          <span class="badge-label">Experience</span>
+        </div>
+        <div class="feature-badge badge-professional">
+          <span class="badge-label">Professional</span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="tech-card">
+          <h3>With Advanced<br>Technologies</h3>
+          <p>The latest generation equipment, digital diagnostic capabilities — all of this works for your health.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+
+
+<!-- Services Section -->
+<section class="services-section">
+  <div class="services-left">
+    <h4 class="subtitle">Services</h4>
+    <h2 class="title">
+      We Cover A Big <br />
+      Variety Of Medical <br />
+      Services
+    </h2>
+    <p>We provide the special tips and advice's of health care treatment and high level of best.</p>
+    <a href="pages/services/services.html" class="btn-orange">All Services</a>
+  </div>
+
+  <div class="services-right">
+    <div class="bag-shape"></div>
+    <div class="cards-wrapper">
+      <div class="service-card">
+        <div class="icon-box">
+          <img src="img/doctor-health-healthcare-hospital-medical-medicine-svgrepo-com.png" alt="Diagnostics" />
+        </div>
+        <h3>Medications</h3>
+            <p>State-of-the-art surgical procedures performed by experienced specialists.</p>
+          <a href="https://www.webteb.com/drug" class="card-btn">View More</a>
+      </div>
+
+      <div class="service-card">
+        <div class="icon-box">
+          <img src="img/blood-emergency-health-healthcare-hospital-medical-svgrepo-com.png" alt="Treatment" />
+        </div>
+         <h3>blood bank</h3>
+            <p>Comprehensive treatment plans tailored to each patient's unique medical needs.</p>
+              <a href="https://www.mohp.gov.eg/DynamicPages.aspx?page_id=35#elmarakez" class="card-btn">View More</a>
+      </div>
+
+      <div class="service-card">
+        <div class="icon-box">
+          <img src="img/health-healthcare-hospital-medical-medicine-medicine-box-svgrepo-com.png" alt="Surgery" />
+        </div>
+        <h3>Surgery</h3>
+        <p>State-of-the-art surgical facilities with experienced surgical teams.</p>
+        <a href="pages/services/services.html" class="card-btn">View More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <h1 class="footer-logo">SalvaMedic</h1>
+    <div class="footer-social">
+      <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+    </div>
+  </div>
+
+  <hr class="footer-divider">
+
+  <div class="footer-main">
+    <div class="footer-col">
+      <h3>Business Contact</h3>
+      <p>123 Health St, Medical City, Cairo, Egypt</p>
+      <p>(+20) 100 000 0000</p>
+      <p>support@salvamedic.com</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Subscribe Newsletter</h3>
+      <p>Stay updated with the latest health news and offers.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Enter your e-mail...">
+        <button type="button"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="pages/about/about.html">About Us</a></li>
+        <li><a href="pages/contact/index.html">Contact Us</a></li>
+        <li><a href="pages/services/services.html">Services</a></li>
+        <li><a href="pages/doctors/doctors.html">Doctors</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Resources</h3>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms &amp; Conditions</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>Copyright &copy; 2025 <strong>SalvaMedic</strong>. All Rights Reserved.</p>
+    <div class="footer-payments">
+      <i class="fa-brands fa-cc-visa"></i>
+      <i class="fa-brands fa-cc-mastercard"></i>
+      <i class="fa-brands fa-cc-paypal"></i>
+      <i class="fa-brands fa-cc-apple-pay"></i>
+      <i class="fa-brands fa-cc-amazon-pay"></i>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const profileBtn      = document.getElementById('profileBtn');
+  const profileDropdown = document.getElementById('profileDropdown');
+  if (profileBtn) {
+    profileBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      profileDropdown.classList.toggle('open');
+    });
+    document.addEventListener('click', function() {
+      profileDropdown.classList.remove('open');
+    });
+  }
+</script>
+</body>
+</html>

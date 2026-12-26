@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>Services - SalvaMedic</title>
+    <style>
+        .card {
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .book-btn {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 9px 22px;
+            background: linear-gradient(180deg, #5b49ff 0%, #4638d9 100%);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        .book-btn:hover {
+            opacity: 0.88;
+            transform: translateY(-2px);
+        }
+        .book-btn i { margin-right: 6px; }
+    </style>
+<link rel="stylesheet" href="../../css/demo-mobile.css">
+<script src="../../js/demo.js"></script>
+</head>
+<body>
+
+<section class="page-header">
+    <div class="container"></div>
+    <h1>Services</h1>
+    <nav class="breadcrumb-nav">
+        <a href="../../index.html" title="Go to Home">
+            <i class="fas fa-home"></i> Home
+        </a>
+        <span>/</span>
+        <span>Services</span>
+    </nav>
+    <div class="img">
+        <div class="img1"><img src="../../img/img88.png" alt=""></div>
+        <div class="img2"><img src="../../img/img22.png" alt=""></div>
+        <div class="img3"><img src="../../img/img33.png" alt=""></div>
+        <div><img src="../../img/img110.png" alt=""></div>
+    </div>
+</section>
+
+<div class="services-container">
+    <div class="cards-wrapper">
+
+        <div class="service-card">
+            <div class="icon-box">
+                <img src="../../img/doctor-health-healthcare-hospital-medical-medicine-svgrepo-com.png" alt="">
+            </div>
+            <h3>Diagnostics</h3>
+            <p>Advanced diagnostic tools to detect and identify health conditions quickly and accurately.</p>
+            <a href="bot/medical_app_enhanced.html" class="card-btn">View More</a>
+        </div>
+
+        <div class="service-card">
+            <div class="icon-box">
+                <img src="../../img/blood-emergency-health-healthcare-hospital-medical-svgrepo-com.png" alt="">
+            </div>
+            <h3>blood bank</h3>
+            <p>Comprehensive treatment plans tailored to each patient's unique medical needs.</p>
+              <a href="https://www.mohp.gov.eg/DynamicPages.aspx?page_id=35#elmarakez" class="card-btn">View More</a>
+        </div>
+
+        <div class="service-card">
+            <div class="icon-box">
+                <img src="../../img/health-healthcare-hospital-medical-medicine-medicine-box-svgrepo-com.png" alt="">
+            </div>
+            <h3>Medications</h3>
+            <p>State-of-the-art surgical procedures performed by experienced specialists.</p>
+          <a href="https://www.webteb.com/drug" class="card-btn">View More</a>
+
+        </div>
+
+    </div>
+</div>
+
+<div class="stats-container">
+    <div class="stat-box">
+        <h1 class="number">120</h1>
+        <h3 class="title">Years With You</h3>
+        <p class="desc">Etiam ante ante, molestie vitae cursus ac, pharetra euismod libero.</p>
+    </div>
+    <div class="stat-box">
+        <h1 class="number">400</h1>
+        <h3 class="title">Awards</h3>
+        <p class="desc">Etiam ante ante, molestie vitae cursus ac, pharetra euismod libero.</p>
+    </div>
+    <div class="stat-box">
+        <h1 class="number">350</h1>
+        <h3 class="title">Doctors</h3>
+        <p class="desc">Etiam ante ante, molestie vitae cursus ac, pharetra euismod libero.</p>
+    </div>
+    <div class="stat-box">
+        <h1 class="number">250</h1>
+        <h3 class="title">Clinics</h3>
+        <p class="desc">Etiam ante ante, molestie vitae cursus ac, pharetra euismod libero.</p>
+    </div>
+</div>
+
+<p>our doctors</p>
+<h2>Meet Best Doctors</h2>
+
+<div class="sec-doctor">
+
+    <!-- Dr. Ahmed Mohamed - Cardiology (id=1) -->
+    <div class="card" onclick="bookDoctor(1,'Dr. Ahmed Mohamed','Cardiology')">
+        <div class="hex">
+            <div class="avatar">
+                <img src="../../img/img1.jpg" alt="Dr. Ahmed Mohamed">
+            </div>
+        </div>
+        <div class="dots"></div>
+        <h3 class="name">Dr. Ahmed Mohamed</h3>
+        <p class="role">Cardiology</p>
+        <div class="social" onclick="event.stopPropagation()">
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        <div>
+            <button class="book-btn" onclick="bookDoctor(1,'Dr. Ahmed Mohamed','Cardiology')">
+                <i class="fas fa-calendar-check"></i> Book Now
+            </button>
+        </div>
+    </div>
+
+    <!-- Dr. Omar Khaled - Neurology (id=3) -->
+    <div class="card" onclick="bookDoctor(3,'Dr. Omar Khaled','Neurology')">
+        <div class="hex">
+            <div class="avatar">
+                <img src="../../img/pngtree-smiling-male-doctor-in-white-coat-doc-illness-man-photo-picture-image_7625479.jpg" alt="Dr. Omar Khaled">
+            </div>
+        </div>
+        <div class="dots"></div>
+        <h3 class="name">Dr. Omar Khaled</h3>
+        <p class="role">Neurology</p>
+        <div class="social" onclick="event.stopPropagation()">
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        <div>
+            <button class="book-btn" onclick="bookDoctor(3,'Dr. Omar Khaled','Neurology')">
+                <i class="fas fa-calendar-check"></i> Book Now
+            </button>
+        </div>
+    </div>
+
+    <!-- Dr. Hana Wael - Surgery (id=8) -->
+    <div class="card" onclick="bookDoctor(8,'Dr. Hana Wael','Surgery')">
+        <div class="hex">
+            <div class="avatar">
+                <img src="../../img/img2.jpg" alt="Dr. Hana Wael">
+            </div>
+        </div>
+        <div class="dots"></div>
+        <h3 class="name">Dr. Hana Wael</h3>
+        <p class="role">Surgery</p>
+        <div class="social" onclick="event.stopPropagation()">
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+        <div>
+            <button class="book-btn" onclick="bookDoctor(8,'Dr. Hana Wael','Surgery')">
+                <i class="fas fa-calendar-check"></i> Book Now
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function bookDoctor(id, name, dept) {
+    window.location.href = '../../pages/booking/book_appointment.html'
+        + '?doctor_id=' + encodeURIComponent(id)
+        + '&doctor='    + encodeURIComponent(name)
+        + '&dept='      + encodeURIComponent(dept);
+}
+</script>
+
+</body>
+</html>

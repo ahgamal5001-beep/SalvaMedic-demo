@@ -1,0 +1,392 @@
+/*
+ * ---------------------------------------
+ * 1. تنسيقات عامة
+ * ---------------------------------------
+ */
+ 
+body {
+    
+    font-family: 'Arial', sans-serif; /* نوع خط مناسب */
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa; /* لون خلفية خفيف جداً */
+}
+
+.social-icon.a {
+    box-shadow: #1a1a1a;
+}
+.container {
+
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+     display: grid; 
+         gap: 30px; 
+
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hhmad{
+   position: relative;
+    right: 400px;
+    bottom: 200px;  
+}
+.hhmad{
+animation: rotate 5s linear infinite;
+}
+
+.sayed{
+    position: relative;
+    left: 400px;
+    bottom: 200px;
+}
+.sayed{
+
+animation: rotate 5s linear infinite;
+}
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+  
+  }
+ .ah6666 img{
+    position: sticky;
+    right: 400px;
+    bottom:50px;
+   position: relative;
+  animation: move-horizontal 2s ease-in-out infinite;
+} 
+
+
+@keyframes move-horizontal {
+  0% {
+    left: 0;
+  }
+  50% {
+    left: 50px; /* يمكنك تغيير القيمة حسب الرغبة */
+  }
+  100% {
+    left: 0;
+  }
+
+
+}
+ .ah6666 img{
+    position: sticky;
+    right: 400px;
+    bottom:50px;
+   position: relative;
+  animation: move-horizontal 2s ease-in-out infinite;
+}
+
+/*
+ * ---------------------------------------
+ * 2. تنسيق القسم الرئيسي (page-header)
+ * ---------------------------------------
+ */
+.page-header {
+    
+    background-image: url("../../img/img130.jpg");
+    background-size: cover;
+    background-position: center;
+    padding-top: 200px; /* علشان الكلام ينزل تحت الـ nav */
+    margin-top: -80px; /* بيرفع الخلفية لفوق تحت الـ nav */
+    position: relative;
+    text-align: center; /* لوسطنة كل المحتوى (العنوان ومسار التنقل) */
+    overflow: hidden; /* لإخفاء أي جزء من الخلفية يخرج عن الحدود */
+}
+
+/*
+ * ---------------------------------------
+ * 3. تنسيق العنوان (Our Team)
+ * ---------------------------------------
+ */
+.page-header h1 {
+    font-size: 4.5rem; /* حجم كبير */
+    color: #1a237e; /* لون أزرق غامق (كحلي) */
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+/*
+ * ---------------------------------------
+ * 4. تنسيق مسار التنقل (Breadcrumb)
+ * ---------------------------------------
+ */
+ 
+.breadcrumb-nav {
+    
+    display: inline-flex; /* لجعل العناصر بجانب بعضها داخل خلفية زرقاء */
+    align-items: center;
+    background-color: #565acf; /* اللون الأزرق المميز للخلفية */
+    padding: 20px 40px;
+    border-radius: 15px; /* حواف دائرية قوية */
+    font-size: 1rem;
+box-shadow: 0 5px 30px 0 rgba(86, 90, 207, .3);
+}
+
+.breadcrumb-nav a {
+    color: #e3f2fd; /* لون أفتح للرابط (Home) */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.breadcrumb-nav a:hover {
+    color: #ffffff; /* أبيض عند المرور عليه بالماوس */
+}
+
+.breadcrumb-nav .fas {
+    margin-right: 5px; /* مسافة بين الأيقونة والنص */
+}
+
+.breadcrumb-nav span {
+    color: #e3f2fd; /* لون أفتح للفاصلة ( / ) */
+    margin: 0 18px;
+}
+
+
+
+.breadcrumb-nav span:last-child {
+    color: #ffffff; /* اللون الأبيض للجزء النشط (Our Team) */
+    font-weight: 600; /* خط أثقل قليلاً */
+}
+
+body {
+
+    background: #ffffff;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    
+        flex-wrap: wrap;
+
+    display: grid;
+    justify-content: center;
+    gap: 40px;
+    padding: 80px 0;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-gap: 15px;
+}
+.card:hover {
+    filter: brightness(1.2);
+    box-shadow: 0 0 25px rgba (0, 123, 255, 0.4);
+}
+
+.card {
+    margin-bottom: 20px;
+    padding: 20%;
+    position: relative;
+    background-color: #fff;
+border: 2px solid rgba(86, 90, 207, .2);
+border-radius: 20px;
+padding: 200px 40px 50px;
+position: relative;
+text-align: center;
+transition: all 1s;
+z-index: 1;   
+    width: 300px;
+    height: 300px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    padding: 100px 35px;
+}
+/* .card .team-img::after{ */
+        /* background-position: 50%; */
+        /* color: red; */
+    /* background-repeat: no-repeat; */
+    /* content: ""; */
+    /* height: 100%; */
+    /* left: 50%; */
+    /* opacity: .2; */
+    /* position: absolute; */
+    /* top: 50%; */
+    /* -webkit-transform: translate(-50%, -50%); */
+    /* transform: translate(-50%, -50%); */
+    /* transition: all .5s; */
+    /* width: 100%; */
+    /* z-index: -1; */
+/* } */
+.card img {
+z-index: 3;
+clip-path: none;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.card h4 {
+    color: #f17732;
+}
+
+
+.card h3 {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #1f2278;
+}
+/* ............................................... */
+.body {
+    
+    /* توسيط الكارت في منتصف الشاشة */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f4f4f4; /* خلفية خفيفة */
+    margin: 0;
+    font-family: Arial, sans-serif;
+    direction: rtl; /* للعمل باللغة العربية */
+    text-align: center;
+}
+
+.card-container {
+    
+    background-color: #ffffff;
+    padding: 50px 80px;
+    border-radius: 15px;
+    
+    /* إعطاء الكارت ظل خفيف عشان يبان بارز */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 300px; /* حجم الكارت */
+}
+
+/* تنسيق الشعار */
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #007bff; /* لون أزرق مميز */
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+.logo i {
+    font-size: 28px;
+    margin-left: 8px; /* مسافة بين الأيقونة والنص */
+}
+
+/* تنسيق الصورة الشخصية */
+.profile-section {
+    position: relative;
+    /* هنا يتم وضع تنسيق الخلفية السداسية المعقدة باستخدام pseudo-elements */
+    margin-bottom: 20px;
+}
+
+.profile-img {
+
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* لجعل الصورة دائرية */
+    object-fit: cover;
+    margin: 0 auto;
+    border: 5px solid #fff; /* حدود بيضاء حول الصورة */
+    display: block;
+    /* الظل عشان يبان أن الصورة بارزة شوية */
+    box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.5); 
+}
+
+/* تنسيق النصوص */
+.name {
+    font-size: 20px;
+    color: #1a1a1a;
+    margin: 10px 0 5px 0;
+}
+
+.title {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* تنسيق أيقونات التواصل */
+.social-links {
+    
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* مسافة بين الأيقونات */
+}
+
+.social-icon {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px; /* لجعل الأزرار مربعة بحواف دائرية خفيفة */
+    color: #fff;
+    
+    font-size: 18px;
+}
+
+/* ألوان الأيقونات */
+.twitter { background-color: #565acf; }
+.linkedin { background-color: #565acf; }
+.instagram { background-color: #565acf; }
+
+
+.social-icon:hover {
+    opacity: 0.8;
+color: #f17732;
+}
+
+
+/* ده للكارد كامل الكود اللي تحت ده */
+/* تنسيق الكارد بالكامل */
+.team-member-card {
+    text-align: center;
+    padding: 20px;
+    width: 250px; /* أو العرض اللي تحتاجه */
+    margin: 20px auto;
+    /* ممكن تضيف box-shadow خفيف عشان يبان الكارد بارز */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 15px; /* لو حابب الكارد كله يكون مدور شوي */
+}
+
+/* المنطقة الخاصة بالصورة والخلفية اللي على شكل سداسي */
+.profile-area {
+    position: relative; /* مهم عشان الأيقونات تكون relative ليه */
+    display: inline-block;
+    padding: 10px;
+    background-color: #f0f0f0; /* لون الخلفية اللي بيكون ورا الصورة الدائرية */
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    /* هذا هو سر شكل السداسي/البيضاوي اللي ورا الصورة */
+    margin-bottom: 50px; /* مسافة عشان الاسم يظهر تحت الأيقونات */
+}
+.icon-link {
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    height: 35px;
+    background-color: #007bff; /* اللون الأزرق */
+    color: white;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+
+
+/* تنسيق الاسم والتخصص */
+.info-area h3 {
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.info-area p {
+    color: #777;
+    font-size: 0.9em;
+}
+.nav {
+    background: transparent;
+    position: relative;
+    z-index: 10;
+}

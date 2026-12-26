@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="icon" href="../../img/logo.jpg" type="image/jpeg" />
+    <title>Book Appointment - SalvaMedic</title>
+    <link rel="stylesheet" href="../../css/booking.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="../../css/demo-mobile.css">
+<script src="../../js/demo.js"></script>
+</head>
+<body>
+
+<div class="appointment-container">
+
+    <!-- Side Panel -->
+    <div class="left-side">
+        <div class="side-panel">
+            <div class="logo">
+                <i class="fas fa-stethoscope"></i>
+                <span>SalvaMedic</span>
+            </div>
+
+            <p class="welcome-user">Welcome, <span id="userName">Patient</span>!</p>
+
+            <h1>Book Your Medical Appointment</h1>
+            <p>Easy booking and access to premium healthcare anytime, anywhere.</p>
+
+            <ul class="features-list">
+                <li>
+                    <div class="feature-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <div class="feature-text">
+                        <h3>Choose Department</h3>
+                        <p>Select from specialized medical departments</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="feature-icon"><i class="fas fa-user-md"></i></div>
+                    <div class="feature-text">
+                        <h3>Select Your Doctor</h3>
+                        <p>View doctor profiles and choose the right one</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="feature-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <div class="feature-text">
+                        <h3>Set Your Appointment</h3>
+                        <p>Choose the date that works best for you</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                    <div class="feature-text">
+                        <h3>Instant Confirmation</h3>
+                        <p>Receive booking confirmation</p>
+                    </div>
+                </li>
+            </ul>
+
+            <a href="../auth/logout.html" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- Form Panel -->
+    <div class="right-side">
+        <div class="form-panel">
+            <div id="alertBox"></div>
+
+            <div class="form-header">
+                <h2>Book Appointment</h2>
+                <a href="../../index.html" class="back-home"><i class="fas fa-home"></i> Home</a>
+            </div>
+
+            
+                
+            
+                
+            
+                
+            
+
+            <form id="appointmentForm">
+
+                <!-- Department -->
+                <div class="form-group">
+                    <label class="form-label required">Select Department</label>
+                    <div class="input-container">
+                        <select id="department" name="department" class="form-select" required>
+                            <option value="" disabled selected>Select Medical Department</option>
+                            
+                            <option value="Cardiology">Cardiology</option><option value="Neurology">Neurology</option><option value="Orthopedics">Orthopedics</option><option value="Pediatrics">Pediatrics</option><option value="Dermatology">Dermatology</option><option value="Ophthalmology">Ophthalmology</option><option value="Dentistry">Dentistry</option><option value="Surgery">Surgery</option>
+                            
+                        </select>
+                        <i class="fas fa-clinic-medical input-icon"></i>
+                    </div>
+                </div>
+
+                <!-- Doctor -->
+                <div class="form-group">
+                    <label class="form-label required">Select Doctor</label>
+                    <div class="input-container">
+                        <select id="doctorSelect" name="doctor" class="form-select" required>
+                            
+                            
+                            
+                            <option value="" disabled selected>Select department first</option>
+                            
+                        </select>
+                        <input type="hidden" id="doctor_id" name="doctor_id" value="0">
+                        <i class="fas fa-user-md input-icon"></i>
+                    </div>
+                </div>
+
+                <!-- Patient Name -->
+                <div class="form-group">
+                    <label class="form-label required">Full Name</label>
+                    <div class="input-container">
+                        <input type="text" id="name" name="patient_name" class="form-input"
+                               placeholder="Enter your full name" required>
+                        <i class="fas fa-user input-icon"></i>
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group">
+                    <label class="form-label required">Phone Number</label>
+                    <div class="input-container">
+                        <input type="tel" id="phone" name="phone" class="form-input"
+                               placeholder="Example: 01XXXXXXXXX" required>
+                        <i class="fas fa-phone input-icon"></i>
+                    </div>
+                </div>
+
+                <!-- Date -->
+                <div class="form-group">
+                    <label class="form-label required">Appointment Date</label>
+                    <div class="input-container">
+                        <input type="date" id="date" name="appointment_date" class="form-input" required>
+                        <i class="fas fa-calendar-alt input-icon"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span id="btn-text">Book Appointment</span>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// Set minimum date to tomorrow
+const dateInput = document.getElementById('date');
+const tomorrow  = new Date();
+tomorrow.setDate(tomorrow.getDate() + 1);
+dateInput.min   = tomorrow.toISOString().split('T')[0];
+dateInput.value = tomorrow.toISOString().split('T')[0];
+
+// Load doctors dynamically when department changes
+document.getElementById('department').addEventListener('change', function () {
+    const specialty    = this.value;
+    const doctorSelect = document.getElementById('doctorSelect');
+
+    doctorSelect.innerHTML = '<option disabled selected>Loading...</option>';
+
+    fetch(`../../API/doctors.php?specialty=${encodeURIComponent(specialty)}`)
+        .then(r => r.json())
+        .then(data => {
+            doctorSelect.innerHTML = '<option value="" disabled selected>Select Doctor</option>';
+
+            if (!data || data.length === 0) {
+                doctorSelect.innerHTML += '<option disabled>No doctors available for this department</option>';
+                return;
+            }
+
+            data.forEach(doctor => {
+                const opt      = document.createElement('option');
+                // Handle both 'full_name' and 'Full Name' column variants
+                const name     = doctor.full_name || doctor['Full Name'] || 'Dr. Unknown';
+                opt.value      = name;
+                opt.dataset.id = doctor.doctor_id;
+                opt.textContent = name;
+                doctorSelect.appendChild(opt);
+            });
+        })
+        .catch(() => {
+            doctorSelect.innerHTML = '<option disabled>Error loading doctors</option>';
+        });
+});
+
+// When doctor changes, also set the hidden doctor_id
+document.getElementById('doctorSelect').addEventListener('change', function () {
+    const selected = this.options[this.selectedIndex];
+    document.getElementById('doctor_id').value = selected.dataset.id || 0;
+});
+
+// Phone validation (Egyptian format)
+document.getElementById('phone').addEventListener('input', function () {
+    const phoneRegex = /^(01)[0-9]{9}$/;
+    this.style.borderColor = (this.value && !phoneRegex.test(this.value)) ? '#d93025' : '';
+});
+
+// Auto-trigger: if came from doctor page, fire the change event to load doctors list
+const params      = new URLSearchParams(window.location.search);
+const preDept     = params.get('dept') || '';
+const preDoctorId = params.get('doctor_id') || '';
+const preDoctor   = params.get('doctor') || '';
+if (preDept) document.getElementById('department').value = preDept;
+
+if (preDept) {
+    const deptSelect = document.getElementById('department');
+    // Trigger fetch so dropdown is populated
+    fetch(`../../API/doctors.php?specialty=${encodeURIComponent(preDept)}`)
+        .then(r => r.json())
+        .then(data => {
+            const doctorSelect = document.getElementById('doctorSelect');
+            doctorSelect.innerHTML = '<option value="" disabled>Select Doctor</option>';
+            data.forEach(doctor => {
+                const name = doctor.full_name || doctor['Full Name'] || '';
+                const opt  = document.createElement('option');
+                opt.value       = name;
+                opt.dataset.id  = doctor.doctor_id;
+                opt.textContent = name;
+                if (doctor.doctor_id == preDoctorId) opt.selected = true;
+                doctorSelect.appendChild(opt);
+            });
+            // Also update hidden field
+            document.getElementById('doctor_id').value = preDoctorId;
+        });
+}
+</script>
+
+<script>
+SMDemo.fillNames();
+document.getElementById('appointmentForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const f = this;
+  const date = f.appointment_date.value;
+  const phone = f.phone.value.trim();
+  if (!f.department.value || !f.doctor.value || !f.patient_name.value.trim() || !date) return;
+  if (!/^(01)[0-9]{9}$/.test(phone)) {
+    document.getElementById('alertBox').innerHTML =
+      '<div class="alert-error"><i class="fas fa-times-circle"></i> رقم الموبايل لازم يبقى 11 رقم ويبدأ بـ 01</div>';
+    return;
+  }
+  SMDemo.addBooking({
+    doctor: f.doctor.value,
+    department: f.department.value,
+    date: date,
+    phone: phone,
+    name: f.patient_name.value.trim()
+  });
+  document.getElementById('alertBox').innerHTML =
+    '<div class="alert-success"><i class="fas fa-check-circle"></i> Appointment booked successfully! We will contact you to confirm.' +
+    '<div style="font-size:12px;margin-top:6px;opacity:.8">نسخة تجريبية: الحجز محفوظ في المتصفح بس، وهتلاقيه في لوحة المريض.</div></div>';
+  f.reset();
+  document.getElementById('doctor_id').value = '0';
+  document.getElementById('doctorSelect').innerHTML = '<option value="" disabled selected>Select department first</option>';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>

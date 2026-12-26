@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="icon" href="../../../img/logo.jpg" type="image/jpeg" />
+    <title>المساعد الطبي - SalvaMedic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f0f4ff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .chat-header {
+            background: linear-gradient(90deg, #1f2278, #2c5aa0);
+            color: white;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .bot-avatar {
+            width: 44px; height: 44px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; flex-shrink: 0;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .chat-header .info h2 { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+        .chat-header .info p  { font-size: 12px; opacity: 0.75; }
+        .online-dot {
+            width: 8px; height: 8px;
+            background: #4ade80; border-radius: 50%;
+            display: inline-block; margin-right: 5px;
+            animation: blink-dot 2s infinite;
+        }
+        @keyframes blink-dot { 0%,100%{opacity:1} 50%{opacity:0.3} }
+        .header-back {
+            margin-right: auto;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 13px;
+            display: flex; align-items: center; gap: 5px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: 0.2s;
+        }
+        .header-back:hover { background: rgba(255,255,255,0.1); color: white; }
+
+        /* Messages */
+        #messagesArea {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Bubbles */
+        .bubble-wrap { display: flex; align-items: flex-end; gap: 8px; }
+        .bubble-wrap.user { flex-direction: row-reverse; }
+
+        .bubble-avatar {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; flex-shrink: 0;
+        }
+        .bubble-wrap.bot  .bubble-avatar { background: #dbeafe; color: #2c5aa0; }
+        .bubble-wrap.user .bubble-avatar { background: #e0e7ff; color: #4338ca; }
+
+        .bubble-col { display: flex; flex-direction: column; max-width: 78%; }
+
+        .bubble {
+            padding: 11px 15px;
+            font-size: 14.5px;
+            line-height: 1.8;
+            word-break: break-word;
+            direction: rtl;
+        }
+        .bubble-wrap.bot .bubble {
+            background: white;
+            color: #1e293b;
+            border-radius: 18px 18px 18px 4px;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+        }
+        .bubble-wrap.user .bubble {
+            background: linear-gradient(135deg, #2c5aa0, #1d4ed8);
+            color: white;
+            border-radius: 18px 18px 4px 18px;
+        }
+        .bubble.emergency {
+            background: linear-gradient(135deg, #dc2626, #ef4444) !important;
+            color: white;
+        }
+        .msg-time {
+            font-size: 10px; color: #94a3b8;
+            margin-top: 3px; padding: 0 4px;
+        }
+        .bubble-wrap.user .msg-time { text-align: left; }
+
+        /* Typing */
+        .typing-bubble {
+            background: white;
+            border-radius: 18px 18px 18px 4px;
+            padding: 13px 16px;
+            display: inline-flex; gap: 4px; align-items: center;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+        }
+        .typing-bubble span {
+            width: 7px; height: 7px;
+            background: #94a3b8; border-radius: 50%;
+            animation: bounce 1.2s infinite;
+        }
+        .typing-bubble span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-bubble span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes bounce {
+            0%,60%,100% { transform: translateY(0); }
+            30% { transform: translateY(-6px); }
+        }
+
+        /* Chronic chips */
+        .chronic-chips {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            margin-top: 10px;
+        }
+        .chronic-chip {
+            background: #f0f4ff;
+            border: 1.5px solid #2c5aa0;
+            color: #2c5aa0;
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+        .chronic-chip:hover,
+        .chronic-chip.selected { background: #2c5aa0; color: white; }
+        .chronic-done-btn {
+            background: #1f2278;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 6px 18px;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+            margin-top: 4px;
+        }
+        .chronic-done-btn:hover { background: #2c5aa0; }
+
+        /* Quick replies */
+        .quick-replies {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            padding: 0 16px 8px;
+            max-width: 700px; width: 100%; margin: 0 auto;
+        }
+        .quick-chip {
+            background: white;
+            border: 1.5px solid #2c5aa0;
+            color: #2c5aa0; border-radius: 20px;
+            padding: 7px 15px; font-size: 13px;
+            cursor: pointer; transition: 0.2s; font-family: inherit;
+        }
+        .quick-chip:hover { background: #2c5aa0; color: white; }
+
+        /* Book CTA */
+        .book-cta {
+            background: linear-gradient(135deg, #1f2278, #2c5aa0);
+            border-radius: 14px;
+            padding: 14px 18px;
+            display: flex; align-items: center;
+            justify-content: space-between; gap: 12px;
+            animation: fadeUp 0.4s ease;
+        }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+        .book-cta p { font-size: 13px; color: rgba(255,255,255,0.9); margin: 0; }
+        .book-cta a {
+            background: white; color: #1f2278;
+            border-radius: 10px; padding: 8px 16px;
+            font-size: 13px; font-weight: 700;
+            text-decoration: none; white-space: nowrap; flex-shrink: 0;
+        }
+        .book-cta a:hover { background: #f0f4ff; }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: #fffbeb; border-top: 1px solid #fcd34d;
+            padding: 8px 16px; font-size: 11.5px; color: #92400e;
+            text-align: center; max-width: 700px; width: 100%; margin: 0 auto;
+        }
+
+        /* Input bar */
+        .input-bar {
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            padding: 10px 14px;
+            display: flex; align-items: flex-end; gap: 8px;
+            max-width: 700px; width: 100%;
+            margin: 0 auto;
+            position: sticky; bottom: 0;
+        }
+        #msgInput {
+            flex: 1;
+            border: 1.5px solid #e2e8f0; border-radius: 20px;
+            padding: 9px 16px; font-size: 14px;
+            font-family: inherit; resize: none; outline: none;
+            max-height: 100px; overflow-y: auto;
+            transition: border-color 0.2s; direction: rtl; line-height: 1.6;
+        }
+        #msgInput:focus { border-color: #2c5aa0; }
+        #msgInput::placeholder { color: #bbb; }
+
+        .send-btn {
+            width: 42px; height: 42px;
+            border-radius: 50%; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; flex-shrink: 0;
+            background: linear-gradient(135deg, #2c5aa0, #1d4ed8);
+            color: white; transition: 0.2s;
+        }
+        .send-btn:hover { opacity: 0.88; }
+        .send-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+        .clear-btn {
+            width: 42px; height: 42px;
+            border-radius: 50%; border: none; cursor: pointer;
+            display: none; align-items: center; justify-content: center;
+            font-size: 14px; flex-shrink: 0;
+            background: #f1f5f9; color: #94a3b8; transition: 0.2s;
+        }
+        .clear-btn:hover { background: #fee2e2; color: #ef4444; }
+
+        .voice-btn-bar {
+            width: 42px; height: 42px;
+            border-radius: 50%; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; flex-shrink: 0;
+            background: #f1f5f9; color: #64748b; transition: 0.2s;
+        }
+        .voice-btn-bar.listening {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white; animation: pulse-btn 1.5s infinite;
+        }
+        @keyframes pulse-btn { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+
+        /* Scrollbar */
+        #messagesArea::-webkit-scrollbar { width: 4px; }
+        #messagesArea::-webkit-scrollbar-track { background: transparent; }
+        #messagesArea::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    </style>
+<link rel="stylesheet" href="../../../css/demo-mobile.css">
+<script src="../../../js/demo.js"></script>
+</head>
+<body>
+
+<div class="chat-header">
+    <div class="bot-avatar"><i class="fas fa-user-md"></i></div>
+    <div class="info">
+        <h2><span class="online-dot"></span>SalvaMedic AI</h2>
+        <p>مساعد طبي ذكي — متاح دايماً</p>
+    </div>
+    <button onclick="clearChat()" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;margin-left:6px;">
+        <i class="fas fa-trash-alt"></i> مسح
+    </button>
+    <a href="../services.html" class="header-back">
+        <i class="fas fa-arrow-right"></i> رجوع
+    </a>
+</div>
+
+<div id="messagesArea"></div>
+
+<div class="quick-replies" id="quickReplies">
+    <button class="quick-chip" onclick="sendQuick(this)">صداع شديد</button>
+    <button class="quick-chip" onclick="sendQuick(this)">حرارة وتعب</button>
+    <button class="quick-chip" onclick="sendQuick(this)">ألم في الصدر</button>
+    <button class="quick-chip" onclick="sendQuick(this)">ألم في البطن</button>
+    <button class="quick-chip" onclick="sendQuick(this)">دوخة وغثيان</button>
+</div>
+
+<div class="disclaimer">
+    <i class="fas fa-exclamation-triangle"></i>
+    للإرشاد الأولي فقط — مش بديل عن الطبيب. طوارئ: 123
+</div>
+
+<div class="input-bar">
+    <button class="voice-btn-bar" id="voiceBtn">
+        <i class="fas fa-microphone"></i>
+    </button>
+    <textarea id="msgInput" rows="1" placeholder="اكتب أعراضك..."></textarea>
+    <button class="clear-btn" id="clearBtn"><i class="fas fa-times"></i></button>
+    <button class="send-btn" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+</div>
+
+<script>
+const history   = [];
+const USER_NAME = (SMDemo.session() && SMDemo.session().name) ? SMDemo.session().name.split(" ")[0] : "";
+let chronicDiseases = '';
+let askedChronic = false;
+
+// ── Add bubble ──
+function addBubble(role, html, isEmergency = false) {
+    const wrap = document.createElement('div');
+    wrap.className = `bubble-wrap ${role}`;
+
+    const av = document.createElement('div');
+    av.className = 'bubble-avatar';
+    av.innerHTML = role === 'bot' ? '<i class="fas fa-user-md"></i>' : '<i class="fas fa-user"></i>';
+
+    const col = document.createElement('div');
+    col.className = 'bubble-col';
+
+    const bub = document.createElement('div');
+    bub.className = 'bubble' + (isEmergency ? ' emergency' : '');
+    bub.innerHTML = html;
+
+    const time = document.createElement('div');
+    time.className = 'msg-time';
+    const now = new Date();
+    time.textContent = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+
+    col.appendChild(bub);
+    col.appendChild(time);
+    wrap.appendChild(av);
+    wrap.appendChild(col);
+    document.getElementById('messagesArea').appendChild(wrap);
+    scrollDown();
+    return bub;
+}
+
+// ── Chronic diseases question ──
+function askChronic() {
+    askedChronic = true;
+    const bub = addBubble('bot', 'قبل ما نبدأ — عندك أي أمراض مزمنة؟ 🩺');
+
+    const chips = document.createElement('div');
+    chips.className = 'chronic-chips';
+    chips.id = 'chronicChips';
+
+    const diseases = ['سكر', 'ضغط', 'قلب', 'كلى', 'ربو', 'غدة درقية', 'لا يوجد'];
+    const selected = new Set();
+
+    diseases.forEach(d => {
+        const btn = document.createElement('button');
+        btn.className = 'chronic-chip';
+        btn.textContent = d;
+        btn.onclick = () => {
+            if (d === 'لا يوجد') {
+                selected.clear();
+                chips.querySelectorAll('.chronic-chip').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                selected.add('لا يوجد');
+            } else {
+                const noBtn = [...chips.querySelectorAll('.chronic-chip')].find(b => b.textContent === 'لا يوجد');
+                if (noBtn) noBtn.classList.remove('selected');
+                selected.delete('لا يوجد');
+                btn.classList.toggle('selected');
+                if (btn.classList.contains('selected')) selected.add(d);
+                else selected.delete(d);
+            }
+        };
+        chips.appendChild(btn);
+    });
+
+    const doneBtn = document.createElement('button');
+    doneBtn.className = 'chronic-done-btn';
+    doneBtn.textContent = 'تمام ←';
+    doneBtn.onclick = () => {
+        chronicDiseases = selected.size === 0 || selected.has('لا يوجد')
+            ? 'لا يوجد أمراض مزمنة'
+            : 'أمراض مزمنة: ' + [...selected].join('، ');
+
+        chips.remove();
+        doneBtn.remove();
+        addBubble('user', chronicDiseases);
+
+        setTimeout(() => {
+            addBubble('bot', 'تمام 👍 دلوقتي قولي إيه اللي بتحس بيه');
+        }, 300);
+    };
+
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'padding: 4px 0';
+    wrap.appendChild(chips);
+    wrap.appendChild(doneBtn);
+
+    const lastBubble = document.querySelector('.bubble-wrap.bot:last-child .bubble-col');
+    if (lastBubble) lastBubble.appendChild(wrap);
+    scrollDown();
+}
+
+// ── Book CTA ──
+function addBookCTA() {
+    if (document.getElementById('bookCTA')) return;
+    const cta = document.createElement('div');
+    cta.id = 'bookCTA';
+    cta.className = 'book-cta';
+    cta.innerHTML = `<p>🩺 احجز مع دكتور متخصص دلوقتي</p>
+        <a href="../../doctors/doctors.html"><i class="fas fa-calendar-check"></i> احجز الآن</a>`;
+    document.getElementById('messagesArea').appendChild(cta);
+    scrollDown();
+}
+
+// ── Typing indicator ──
+function showTyping() {
+    const wrap = document.createElement('div');
+    wrap.className = 'bubble-wrap bot';
+    wrap.id = 'typingIndicator';
+    const av = document.createElement('div');
+    av.className = 'bubble-avatar';
+    av.innerHTML = '<i class="fas fa-user-md"></i>';
+    const bub = document.createElement('div');
+    bub.className = 'typing-bubble';
+    bub.innerHTML = '<span></span><span></span><span></span>';
+    wrap.appendChild(av);
+    wrap.appendChild(bub);
+    document.getElementById('messagesArea').appendChild(wrap);
+    scrollDown();
+}
+function hideTyping() {
+    const t = document.getElementById('typingIndicator');
+    if (t) t.remove();
+}
+
+function scrollDown() {
+    const a = document.getElementById('messagesArea');
+    a.scrollTop = a.scrollHeight;
+}
+
+// ── Call API ──
+async function callAPI(userMsg) {
+    // Add chronic info to first message
+    const msgWithContext = history.length === 0 && chronicDiseases
+        ? `[${chronicDiseases}]\n${userMsg}`
+        : userMsg;
+
+    history.push({ role: 'user', content: msgWithContext });
+    showTyping();
+    document.getElementById('sendBtn').disabled = true;
+
+    try {
+        const res = await fetch('../../../API/ai_diagnosis.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ history, mode: 'chat' })
+        });
+        const data = await res.json();
+        hideTyping();
+        if (data.error) throw new Error(data.error);
+
+        const reply = data.result;
+        history.push({ role: 'assistant', content: reply });
+
+        const isEmergency = reply.includes('طارئة') || reply.includes('123');
+        addBubble('bot', reply.replace(/\n/g, '<br>'), isEmergency);
+        addBookCTA();
+
+    } catch (err) {
+        hideTyping();
+        addBubble('bot', 'معلش، في مشكلة في الاتصال. حاول تاني 🙏');
+    } finally {
+        document.getElementById('sendBtn').disabled = false;
+    }
+}
+
+// ── Send ──
+function sendMessage() {
+    const input = document.getElementById('msgInput');
+    const text  = input.value.trim();
+    if (!text) return;
+    document.getElementById('quickReplies').style.display = 'none';
+    addBubble('user', text);
+    input.value = '';
+    input.style.height = 'auto';
+    document.getElementById('clearBtn').style.display = 'none';
+    callAPI(text);
+}
+
+function sendQuick(btn) {
+    document.getElementById('msgInput').value = btn.textContent;
+    sendMessage();
+}
+
+// ── Events ──
+document.getElementById('sendBtn').addEventListener('click', sendMessage);
+document.getElementById('msgInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+document.getElementById('msgInput').addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+    document.getElementById('clearBtn').style.display = this.value ? 'flex' : 'none';
+});
+document.getElementById('clearBtn').addEventListener('click', () => {
+    const i = document.getElementById('msgInput');
+    i.value = ''; i.style.height = 'auto'; i.focus();
+    document.getElementById('clearBtn').style.display = 'none';
+});
+
+// ── Voice ──
+const voiceBtn = document.getElementById('voiceBtn');
+if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const rec = new SR();
+    rec.lang = 'ar-EG';
+    voiceBtn.addEventListener('click', () => {
+        voiceBtn.classList.contains('listening') ? rec.stop() : (voiceBtn.classList.add('listening'), rec.start());
+    });
+    rec.onresult = e => { document.getElementById('msgInput').value += e.results[0][0].transcript; voiceBtn.classList.remove('listening'); };
+    rec.onerror = rec.onend = () => voiceBtn.classList.remove('listening');
+} else { voiceBtn.disabled = true; voiceBtn.style.opacity = '0.4'; }
+
+// ── Clear chat ──
+function clearChat() {
+    if (!confirm('هتمسح المحادثة كلها، متأكد؟')) return;
+    document.getElementById('messagesArea').innerHTML = '';
+    document.getElementById('quickReplies').style.display = 'flex';
+    history.length = 0;
+    chronicDiseases = '';
+    askedChronic = false;
+    const bookCTA = document.getElementById('bookCTA');
+    if (bookCTA) bookCTA.remove();
+    setTimeout(() => {
+        const name = USER_NAME ? `يا ${USER_NAME}` : '';
+        addBubble('bot', `أهلاً ${name}! 👋 أنا المساعد الطبي بتاع SalvaMedic`);
+        setTimeout(askChronic, 600);
+    }, 200);
+}
+
+// ── Welcome ──
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        const name = USER_NAME ? `يا ${USER_NAME}` : '';
+        addBubble('bot', `أهلاً ${name}! 👋 أنا المساعد الطبي بتاع SalvaMedic`);
+        setTimeout(askChronic, 600);
+    }, 400);
+});
+</script>
+</body>
+</html>

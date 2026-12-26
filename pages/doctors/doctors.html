@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="icon" href="../../img/logo.jpg" type="image/jpeg" />
+    <title>Our Doctors - SalvaMedic</title>
+    <link rel="stylesheet" href="doctor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .card { cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(0,0,0,0.15); }
+        .book-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(37,99,235,0.92));
+            color: white; text-align: center;
+            padding: 28px 12px 16px; opacity: 0; transition: opacity 0.3s;
+            font-weight: 600; font-size: 0.95rem;
+        }
+        .card:hover .book-overlay { opacity: 1; }
+        .card h4 { color: #2563eb; font-weight: 500; font-size: 0.85rem; margin: 2px 0 6px; }
+        .card .meta { font-size: 0.78rem; color: #888; margin-bottom: 8px; }
+        .social-links { position: relative; z-index: 2; }
+    </style>
+<link rel="stylesheet" href="../../css/demo-mobile.css">
+<script src="../../js/demo.js"></script>
+</head>
+<body>
+
+<section class="page-header">
+    <div class="container"></div>
+    <h1>Our Doctors</h1>
+    <nav class="breadcrumb-nav">
+        <a href="../../index.html"><i class="fas fa-home"></i> Home</a>
+        <span>/</span>
+        <span>Doctors</span>
+    </nav>
+    <div>
+        <div class="sayed"><img src="../../img/img22.png" alt=""></div>
+        <div class="hhmad"><img src="../../img/img22.png" alt=""></div>
+        <div class="ah6666"><img src="../../img/img33.png" style="position:relative;right:15rem;" alt=""></div>
+    </div>
+    <img src="../../img/img110.png" alt="">
+</section>
+
+<div class="container">
+
+    <div class="card" onclick="window.location.href='../../pages/booking/book_appointment.html?doctor_id=1&doctor=Dr.%20Ahmed%20Mohamed&dept=Cardiology'">
+        <img src="../../img/img1.jpg" alt="Dr. Ahmed Mohamed">
+        <h3>Dr. Ahmed Mohamed</h3>
+        <h4>Cardiology</h4>
+        <p class="meta">
+            <i class="fas fa-briefcase-medical"></i> 5 yrs exp &nbsp;|&nbsp; <i class="fas fa-tag"></i> EGP 350.00
+        </p>
+        <div class="social-links" onclick="event.stopPropagation()">
+            <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="book-overlay"><i class="fas fa-calendar-check"></i> Book Appointment</div>
+    </div>
+    <div class="card" onclick="window.location.href='../../pages/booking/book_appointment.html?doctor_id=2&doctor=Dr.%20Sara%20Hassan&dept=Dermatology'">
+        <img src="../../img/img2.jpg" alt="Dr. Sara Hassan">
+        <h3>Dr. Sara Hassan</h3>
+        <h4>Dermatology</h4>
+        <p class="meta">
+            <i class="fas fa-briefcase-medical"></i> 8 yrs exp &nbsp;|&nbsp; <i class="fas fa-tag"></i> EGP 300.00
+        </p>
+        <div class="social-links" onclick="event.stopPropagation()">
+            <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="book-overlay"><i class="fas fa-calendar-check"></i> Book Appointment</div>
+    </div>
+    <div class="card" onclick="window.location.href='../../pages/booking/book_appointment.html?doctor_id=3&doctor=Dr.%20Omar%20Khaled&dept=Neurology'">
+        <img src="../../img/img3.jpeg" alt="Dr. Omar Khaled">
+        <h3>Dr. Omar Khaled</h3>
+        <h4>Neurology</h4>
+        <p class="meta">
+            <i class="fas fa-briefcase-medical"></i> 12 yrs exp &nbsp;|&nbsp; <i class="fas fa-tag"></i> EGP 400.00
+        </p>
+        <div class="social-links" onclick="event.stopPropagation()">
+            <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="book-overlay"><i class="fas fa-calendar-check"></i> Book Appointment</div>
+    </div>
+    <div class="card" onclick="window.location.href='../../pages/booking/book_appointment.html?doctor_id=4&doctor=Dr.%20Mona%20Saeed&dept=Pediatrics'">
+        <img src="../../img/img4.jpeg" alt="Dr. Mona Saeed">
+        <h3>Dr. Mona Saeed</h3>
+        <h4>Pediatrics</h4>
+        <p class="meta">
+            <i class="fas fa-briefcase-medical"></i> 6 yrs exp &nbsp;|&nbsp; <i class="fas fa-tag"></i> EGP 250.00
+        </p>
+        <div class="social-links" onclick="event.stopPropagation()">
+            <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="book-overlay"><i class="fas fa-calendar-check"></i> Book Appointment</div>
+    </div>
+    <div class="card" onclick="window.location.href='../../pages/booking/book_appointment.html?doctor_id=5&doctor=Dr.%20Karim%20Tarek&dept=Orthopedics'">
+        <img src="../../img/img5.jpeg" alt="Dr. Karim Tarek">
+        <h3>Dr. Karim Tarek</h3>
+        <h4>Orthopedics</h4>
+        <p class="meta">
+            <i class="fas fa-briefcase-medical"></i> 10 yrs exp &nbsp;|&nbsp; <i class="fas fa-tag"></i> EGP 380.00
+        </p>
+        <div class="social-links" onclick="event.stopPropagation()">
+            <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="book-overlay"><i class="fas fa-calendar-check"></i> Book Appointment</div>
+    </div>
+    <div class="card" onclick="window.location.href='../../pages/booking/book_appointment.html?doctor_id=6&doctor=Dr.%20Nadia%20Ali&dept=Ophthalmology'">
+        <img src="../../img/img6.jpeg" alt="Dr. Nadia Ali">
+        <h3>Dr. Nadia Ali</h3>
+        <h4>Ophthalmology</h4>
+        <p class="meta">
+            <i class="fas fa-briefcase-medical"></i> 7 yrs exp &nbsp;|&nbsp; <i class="fas fa-tag"></i> EGP 320.00
+        </p>
+        <div class="social-links" onclick="event.stopPropagation()">
+            <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="book-overlay"><i class="fas fa-calendar-check"></i> Book Appointment</div>
+    </div>
+    <div class="card" onclick="window.location.href='../../pages/booking/book_appointment.html?doctor_id=7&doctor=Dr.%20Youssef%20Nour&dept=Dentistry'">
+        <img src="../../img/img130.jpg" alt="Dr. Youssef Nour">
+        <h3>Dr. Youssef Nour</h3>
+        <h4>Dentistry</h4>
+        <p class="meta">
+            <i class="fas fa-briefcase-medical"></i> 4 yrs exp &nbsp;|&nbsp; <i class="fas fa-tag"></i> EGP 200.00
+        </p>
+        <div class="social-links" onclick="event.stopPropagation()">
+            <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="book-overlay"><i class="fas fa-calendar-check"></i> Book Appointment</div>
+    </div>
+    <div class="card" onclick="window.location.href='../../pages/booking/book_appointment.html?doctor_id=8&doctor=Dr.%20Hana%20Wael&dept=Surgery'">
+        <img src="../../img/img140.jpg" alt="Dr. Hana Wael">
+        <h3>Dr. Hana Wael</h3>
+        <h4>Surgery</h4>
+        <p class="meta">
+            <i class="fas fa-briefcase-medical"></i> 15 yrs exp &nbsp;|&nbsp; <i class="fas fa-tag"></i> EGP 500.00
+        </p>
+        <div class="social-links" onclick="event.stopPropagation()">
+            <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+        <div class="book-overlay"><i class="fas fa-calendar-check"></i> Book Appointment</div>
+    </div>
+
+</div>
+
+<script>
+function bookDoctor(id, name, dept) {
+    window.location.href = '../../pages/booking/book_appointment.html'
+        + '?doctor_id=' + encodeURIComponent(id)
+        + '&doctor='    + encodeURIComponent(name)
+        + '&dept='      + encodeURIComponent(dept);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SalvaMedic</title>
+    <link rel="stylesheet" href="../../css/login.css">
+<style>
+        .demo-hint {
+            background: #f1f5ff; border: 1.5px dashed #93b4f5;
+            border-radius: 10px; padding: 12px 14px; margin: 4px 0 18px;
+            font-size: 13px; color: #334155; line-height: 1.7; text-align: right; direction: rtl;
+        }
+        .demo-hint b { color: #1f2278; }
+        .demo-hint code { background: #fff; padding: 1px 6px; border-radius: 5px; direction: ltr; display: inline-block; }
+    </style>
+<link rel="stylesheet" href="../../css/demo-mobile.css">
+<script src="../../js/demo.js"></script>
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="login-box">
+        <h2>Welcome Back 👋</h2>
+        <p class="subtitle">Login to continue to SalvaMedic</p>
+        <p class="msg" id="loginMsg" style="display:none"></p>
+
+        <div class="demo-hint">
+            <b>حسابات تجريبية</b><br>
+            مريض: <code>patient@salvamedic.demo</code><br>
+            طبيب: <code>doctor@salvamedic.demo</code><br>
+            الباسورد: أي حاجة (6 حروف على الأقل)
+        </div>
+        <form id="loginForm">
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <div class="options">
+                <label><input type="checkbox" name="remember"> Remember Me</label>
+                <a href="#" class="forgot">Forgot Password?</a>
+            </div>
+
+            <button class="login-btn" type="submit">Login</button>
+
+            <p class="signup-text">
+                Don't have an account?
+                <a href="register.html">Register</a>
+            </p>
+
+        </form>
+    </div>
+
+    <div class="login-image">
+        <img src="../../img/doc.jpg" alt="Doctor">
+    </div>
+
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const email = this.email.value.trim().toLowerCase();
+  const pass  = this.password.value;
+  const msg   = document.getElementById('loginMsg');
+  msg.style.display = 'none';
+  if (pass.length < 6) {
+    msg.textContent = '❌ Password must be at least 6 characters';
+    msg.style.display = 'block';
+    return;
+  }
+  const isDoctor = email.indexOf('doctor') === 0;
+  const name = isDoctor ? 'Sara Hassan' : 'أحمد محمد';
+  SMDemo.setSession({ name: name, email: email, role: isDoctor ? 'doctor' : 'patient' });
+  window.location.href = isDoctor ? '../doctor/dashboard.html' : '../booking/book_appointment.html';
+});
+</script>
+</body>
+</html>

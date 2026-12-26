@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="icon" href="../../img/logo.jpg" type="image/jpeg" />
+    <title>Doctor Dashboard - SalvaMedic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f4ff; color: #1e293b; }
+
+        .header {
+            background: linear-gradient(90deg, #0f4c75, #1b6ca8);
+            color: white; padding: 16px 28px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .header h1 { font-size: 20px; font-weight: 700; }
+        .header-right { display: flex; align-items: center; gap: 14px; }
+        .header a {
+            color: rgba(255,255,255,0.85); text-decoration: none;
+            font-size: 13px; padding: 7px 14px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 8px; transition: 0.2s;
+        }
+        .header a:hover { background: rgba(255,255,255,0.15); color: white; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
+
+        /* Doctor info card */
+        .doctor-info {
+            background: linear-gradient(135deg, #0f4c75, #1b6ca8);
+            border-radius: 16px; padding: 24px 28px; margin-bottom: 24px;
+            color: white; display: flex; align-items: center; gap: 20px;
+        }
+        .doctor-avatar {
+            width: 64px; height: 64px; background: rgba(255,255,255,0.2);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 26px; flex-shrink: 0;
+        }
+        .doctor-info h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+        .doctor-info p  { font-size: 13px; opacity: 0.85; }
+        .doctor-info .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px; border-radius: 20px;
+            font-size: 12px; display: inline-block; margin-top: 6px;
+        }
+
+        /* Stats */
+        .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 24px; }
+        .stat-card {
+            background: white; border-radius: 14px;
+            padding: 20px; text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .stat-card .icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; margin: 0 auto 10px;
+        }
+        .stat-card h3 { font-size: 28px; font-weight: 700; color: #0f4c75; }
+        .stat-card p  { font-size: 12px; color: #64748b; margin-top: 2px; }
+        .icon.blue   { background: #e0f0ff; color: #1b6ca8; }
+        .icon.green  { background: #e8fdf0; color: #16a34a; }
+        .icon.amber  { background: #fff7ed; color: #ea580c; }
+
+        /* Tabs */
+        .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab {
+            padding: 9px 20px; border-radius: 10px; border: none;
+            font-size: 13px; font-weight: 600; cursor: pointer;
+            font-family: inherit; transition: 0.2s;
+            background: white; color: #64748b;
+        }
+        .tab.active { background: #0f4c75; color: white; }
+        .tab:hover:not(.active) { background: #e0f0ff; color: #0f4c75; }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        /* Appointment card */
+        .card {
+            background: white; border-radius: 14px;
+            padding: 18px 22px; margin-bottom: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex; align-items: flex-start; gap: 14px;
+        }
+        .card-icon {
+            width: 44px; height: 44px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; flex-shrink: 0;
+        }
+        .card-icon.blue  { background: #e0f0ff; color: #1b6ca8; }
+        .card-icon.green { background: #e8fdf0; color: #16a34a; }
+        .card-body { flex: 1; }
+        .card-body h4 { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+        .card-body p  { font-size: 13px; color: #64748b; line-height: 1.7; }
+        .badge-sm {
+            display: inline-block; padding: 2px 9px;
+            border-radius: 20px; font-size: 11px; font-weight: 600;
+        }
+        .badge-today    { background: #fef9c3; color: #854d0e; }
+        .badge-upcoming { background: #e0f0ff; color: #1b6ca8; }
+        .badge-past     { background: #f1f5f9; color: #64748b; }
+
+        /* Forms */
+        .form-card {
+            background: white; border-radius: 16px;
+            padding: 28px; margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .form-card h3 {
+            font-size: 17px; font-weight: 700; color: #0f4c75;
+            margin-bottom: 20px; padding-bottom: 10px;
+            border-bottom: 2px solid #e0f0ff;
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label { font-size: 13px; font-weight: 600; color: #374151; }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            border: 1.5px solid #e2e8f0; border-radius: 10px;
+            padding: 10px 14px; font-size: 14px;
+            font-family: inherit; outline: none; transition: 0.2s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: #1b6ca8; }
+        .form-group textarea { resize: vertical; min-height: 90px; }
+        .submit-btn {
+            background: linear-gradient(135deg, #0f4c75, #1b6ca8);
+            color: white; border: none; border-radius: 10px;
+            padding: 12px 28px; font-size: 14px; font-weight: 600;
+            cursor: pointer; font-family: inherit; margin-top: 16px;
+            transition: opacity 0.2s;
+        }
+        .submit-btn:hover { opacity: 0.88; }
+
+        .success-alert {
+            background: #e8fdf0; border: 1.5px solid #86efac;
+            border-radius: 10px; padding: 12px 16px;
+            color: #166534; font-size: 13px; margin-bottom: 16px;
+        }
+        .empty {
+            text-align: center; padding: 50px 20px;
+            color: #94a3b8; font-size: 14px;
+        }
+        .empty i { font-size: 40px; margin-bottom: 12px; display: block; }
+
+        @media (max-width: 640px) {
+            .stats { grid-template-columns: 1fr 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+<link rel="stylesheet" href="../../css/demo-mobile.css">
+<script src="../../js/demo.js"></script>
+</head>
+<body>
+
+<div class="header">
+    <h1><i class="fas fa-user-md" style="margin-left:8px"></i> SalvaMedic — Doctor</h1>
+    <div class="header-right">
+        <span style="font-size:13px">د. Sara Hassan</span>
+        <a href="../../index.html"><i class="fas fa-home"></i> الرئيسية</a>
+        <a href="../auth/logout.html"><i class="fas fa-sign-out-alt"></i> خروج</a>
+    </div>
+</div>
+
+<div class="container">
+
+    
+    
+    
+
+    <!-- Doctor Info -->
+    <div class="doctor-info">
+        <div class="doctor-avatar"><i class="fas fa-user-md"></i></div>
+        <div>
+            <h2>د. Sara Hassan</h2>
+            
+            <p>Dermatology — Cairo</p>
+            <span class="badge"><i class="fas fa-star"></i> تقييم 9.0/10 &nbsp;|&nbsp; خبرة 8 سنة</span>
+            
+            
+            
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stat-card">
+            <div class="icon blue"><i class="fas fa-calendar-check"></i></div>
+            <h3>2</h3>
+            <p>مواعيد قادمة</p>
+        </div>
+        <div class="stat-card">
+            <div class="icon amber"><i class="fas fa-calendar-day"></i></div>
+            <h3>1</h3>
+            <p>مواعيد اليوم</p>
+        </div>
+        <div class="stat-card">
+            <div class="icon green"><i class="fas fa-diagnoses"></i></div>
+            <h3>1</h3>
+            <p>تشخيصات كتبتها</p>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <button class="tab active" onclick="showTab('appointments')">
+            <i class="fas fa-calendar"></i> المواعيد
+        </button>
+        <button class="tab" onclick="showTab('diagnosis')">
+            <i class="fas fa-diagnoses"></i> كتابة تشخيص
+        </button>
+        <button class="tab" onclick="showTab('records')">
+            <i class="fas fa-file-medical"></i> إضافة سجل طبي
+        </button>
+        <button class="tab" onclick="showTab('history')">
+            <i class="fas fa-history"></i> تشخيصاتي السابقة
+        </button>
+    </div>
+
+    <!-- Appointments Tab -->
+    <div id="tab-appointments" class="tab-panel active">
+        <p style="font-size:13px;font-weight:700;color:#0f4c75;margin-bottom:10px;">مواعيد اليوم</p>
+        <div class="card">
+            <div class="card-icon blue"><i class="fas fa-user-injured"></i></div>
+            <div class="card-body">
+                <h4>أحمد محمد <span class="badge-sm badge-today">اليوم</span></h4>
+                <p>
+                    <i class="fas fa-phone" style="margin-left:4px"></i> 01012345678 &nbsp;|&nbsp; <i class="fas fa-birthday-cake" style="margin-left:4px"></i> 24 سنة &nbsp;|&nbsp; <i class="fas fa-heartbeat" style="margin-left:4px"></i> ضغط الدم
+                </p>
+            </div>
+        </div>
+
+        <p style="font-size:13px;font-weight:700;color:#64748b;margin:16px 0 10px;">مواعيد قادمة</p>
+        <div class="card">
+            <div class="card-icon blue"><i class="fas fa-calendar-alt"></i></div>
+            <div class="card-body">
+                <h4>منى إبراهيم <span class="badge-sm badge-upcoming"><span data-day-offset="3">0000-00-00</span></span></h4>
+                <p>
+                    <i class="fas fa-phone" style="margin-left:4px"></i> 01122334455 &nbsp;|&nbsp; <i class="fas fa-birthday-cake" style="margin-left:4px"></i> 31 سنة
+                </p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-icon blue"><i class="fas fa-calendar-alt"></i></div>
+            <div class="card-body">
+                <h4>خالد سمير <span class="badge-sm badge-upcoming"><span data-day-offset="6">0000-00-00</span></span></h4>
+                <p>
+                    <i class="fas fa-phone" style="margin-left:4px"></i> 01233445566 &nbsp;|&nbsp; <i class="fas fa-birthday-cake" style="margin-left:4px"></i> 45 سنة
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diagnosis Form Tab -->
+    <div id="tab-diagnosis" class="tab-panel">
+        <div class="form-card">
+            <h3><i class="fas fa-diagnoses" style="margin-left:8px"></i> كتابة تشخيص جديد</h3>
+            <div id="diagMsg"></div>
+            <form id="diagForm">
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label>اختر المريض</label>
+                        <select name="patient_id" required>
+                            <option value="">-- اختر المريض --</option>
+                            <option value="1">أحمد محمد</option>
+                            <option value="2">منى إبراهيم</option>
+                            <option value="3">خالد سمير</option>
+                            <option value="4">سلمى فؤاد</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label>الأعراض</label>
+                        <textarea name="symptoms_list" placeholder="اكتب الأعراض..."></textarea>
+                    </div>
+                    <div class="form-group full">
+                        <label>التشخيص</label>
+                        <textarea name="diagnosis_result" placeholder="اكتب التشخيص..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>الأدوية الموصوفة</label>
+                        <textarea name="prescribed_medications" placeholder="الأدوية..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>التحاليل المطلوبة</label>
+                        <textarea name="required_tests" placeholder="التحاليل..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-save"></i> حفظ التشخيص
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Medical Record Form Tab -->
+    <div id="tab-records" class="tab-panel">
+        <div class="form-card">
+            <h3><i class="fas fa-file-medical-alt" style="margin-left:8px"></i> إضافة سجل طبي</h3>
+            <div id="recMsg"></div>
+            <form id="recForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>اختر المريض</label>
+                        <select name="patient_id" required>
+                            <option value="">-- اختر المريض --</option>
+                            <option value="1">أحمد محمد</option>
+                            <option value="2">منى إبراهيم</option>
+                            <option value="3">خالد سمير</option>
+                            <option value="4">سلمى فؤاد</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم التشخيص (اختياري)</label>
+                        <input type="number" name="diagnosis_id" placeholder="ID التشخيص المرتبط">
+                    </div>
+                    <div class="form-group full">
+                        <label>نتايج التحاليل</label>
+                        <textarea name="test_results" placeholder="نتايج التحاليل..."></textarea>
+                    </div>
+                    <div class="form-group full">
+                        <label>الأشعة والتصوير</label>
+                        <textarea name="imaging_radiology" placeholder="نتايج الأشعة..."></textarea>
+                    </div>
+                    <div class="form-group full">
+                        <label>تحليل الحالة</label>
+                        <textarea name="analysis" placeholder="تحليل الحالة الكلي..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-save"></i> حفظ السجل
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- History Tab -->
+    <div id="tab-history" class="tab-panel">
+        <div class="card">
+            <div class="card-icon green"><i class="fas fa-diagnoses"></i></div>
+            <div class="card-body">
+                <h4>أحمد محمد</h4>
+                <p><strong>التشخيص:</strong> التهاب جلدي بسيط في اليد اليمنى — يحتاج كريم موضعي ومتابعة بعد أسبوعين</p>
+                <p style="margin-top:4px"><strong>الأدوية:</strong> كريم موضعي مرتين يومياً + مضاد هيستامين عند الحاجة</p>
+                <p style="margin-top:6px;color:#94a3b8;font-size:12px"><i class="fas fa-clock"></i> <span data-day-offset="-5">2026-12-21 11:20</span></p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function showTab(name) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+}
+</script>
+<script>
+function demoForm(id, msgId, okText) {
+  var form = document.getElementById(id);
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    document.getElementById(msgId).innerHTML = '<div class="success-alert"><i class="fas fa-check-circle"></i> ' + okText +
+      ' <span style="opacity:.75">(نسخة تجريبية — مفيش حفظ في قاعدة بيانات)</span></div>';
+    form.reset();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+demoForm('diagForm', 'diagMsg', 'تم حفظ التشخيص بنجاح ✅');
+demoForm('recForm', 'recMsg', 'تم حفظ السجل بنجاح ✅');
+</script>
+</body>
+</html>
