@@ -264,6 +264,17 @@
         }
         @keyframes pulse-btn { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
 
+        /* Voice status line */
+        .voice-hint {
+            display: none;
+            max-width: 700px; width: 100%; margin: 0 auto;
+            padding: 8px 16px 10px;
+            font-size: 12.5px; line-height: 1.5;
+            color: #92400e; background: #fffbeb;
+            border-top: 1px solid #fcd34d;
+        }
+        .voice-hint.show { display: block; }
+
         /* Scrollbar */
         #messagesArea::-webkit-scrollbar { width: 4px; }
         #messagesArea::-webkit-scrollbar-track { background: transparent; }
@@ -304,13 +315,14 @@
 </div>
 
 <div class="input-bar">
-    <button class="voice-btn-bar" id="voiceBtn">
+    <button class="voice-btn-bar" id="voiceBtn" type="button" aria-label="إدخال صوتي">
         <i class="fas fa-microphone"></i>
     </button>
     <textarea id="msgInput" rows="1" placeholder="اكتب أعراضك..."></textarea>
     <button class="clear-btn" id="clearBtn"><i class="fas fa-times"></i></button>
     <button class="send-btn" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
 </div>
+<div class="voice-hint" id="voiceHint" role="status" aria-live="polite"></div>
 
 <script>
 const history   = [];
@@ -517,18 +529,72 @@ document.getElementById('clearBtn').addEventListener('click', () => {
     document.getElementById('clearBtn').style.display = 'none';
 });
 
-// ── Voice ──
+// ── Voice input ──
+// Static demo: the phone's own browser does the speech-to-text (Chrome on Android,
+// over https). Nothing is sent to a SalvaMedic server. Browsers without the Web
+// Speech API (most in-app browsers, Firefox, many Samsung/Xiaomi browsers) cannot
+// record at all, so we say that instead of failing silently.
 const voiceBtn = document.getElementById('voiceBtn');
-if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const voiceHintEl = document.getElementById('voiceHint');
+const msgInput = document.getElementById('msgInput');
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let listening = false;
+
+function voiceHint(msg) {
+    if (!voiceHintEl) return;
+    voiceHintEl.textContent = msg || '';
+    voiceHintEl.classList.toggle('show', !!msg);
+}
+
+if (!SR) {
+    voiceBtn.addEventListener('click', () => {
+        voiceHint('المتصفح اللي فاتح بيه مش بيدعم الإدخال الصوتي. افتح اللينك في Chrome، أو اكتب أعراضك في الخانة.');
+    });
+} else {
     const rec = new SR();
     rec.lang = 'ar-EG';
-    voiceBtn.addEventListener('click', () => {
-        voiceBtn.classList.contains('listening') ? rec.stop() : (voiceBtn.classList.add('listening'), rec.start());
+    rec.continuous = false;
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+
+    voiceBtn.addEventListener('click', async () => {
+        if (listening) { try { rec.stop(); } catch (e) {} return; }
+        voiceHint('');
+        // Ask for the mic permission first: on Android this is what makes the phone
+        // actually show the allow/deny prompt before recognition starts.
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                stream.getTracks().forEach(t => t.stop());
+            } catch (err) {
+                voiceHint('محتاج إذن المايك. اضغط على علامة القفل جنب العنوان واسمح بالميكروفون، وبعدها جرب تاني.');
+                return;
+            }
+        }
+        try { rec.start(); }
+        catch (e) { listening = false; voiceBtn.classList.remove('listening'); voiceHint('مقدرتش أبدأ التسجيل، جرب تاني.'); }
     });
-    rec.onresult = e => { document.getElementById('msgInput').value += e.results[0][0].transcript; voiceBtn.classList.remove('listening'); };
-    rec.onerror = rec.onend = () => voiceBtn.classList.remove('listening');
-} else { voiceBtn.disabled = true; voiceBtn.style.opacity = '0.4'; }
+
+    rec.onstart = () => { listening = true; voiceBtn.classList.add('listening'); };
+    rec.onresult = e => {
+        const text = e.results[0][0].transcript.trim();
+        msgInput.value = msgInput.value ? msgInput.value + ' ' + text : text;
+        msgInput.dispatchEvent(new Event('input'));
+    };
+    rec.onerror = e => {
+        listening = false; voiceBtn.classList.remove('listening');
+        const msg = {
+            'not-allowed': 'محتاج إذن المايك. من إعدادات المتصفح: اسمح بالميكروفون للموقع.',
+            'service-not-allowed': 'المتصفح رافض الإدخال الصوتي على الصفحة دي. افتحها في Chrome.',
+            'no-speech': 'مسعتش حاجة، دوس على المايك وجرب تاني.',
+            'audio-capture': 'مفيش ميكروفون متاح للمتصفح.',
+            'network': 'التعرف على الكلام محتاج إنترنت، اتأكد من الاتصال وجرب تاني.',
+            'aborted': ''
+        }[e.error];
+        if (msg !== '') voiceHint(msg || 'الإدخال الصوتي مش شغال في المتصفح ده. اكتب أعراضك في الخانة.');
+    };
+    rec.onend = () => { listening = false; voiceBtn.classList.remove('listening'); };
+}
 
 // ── Clear chat ──
 function clearChat() {

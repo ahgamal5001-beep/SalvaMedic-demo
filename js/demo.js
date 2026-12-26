@@ -126,14 +126,23 @@
         "font:13px/1.45 'Segoe UI',Tahoma,sans-serif;text-align:center;" +
         'padding:9px 14px;direction:rtl;box-shadow:0 -2px 12px rgba(0,0,0,.18)}' +
         '#demoBanner b{color:#fbbf24;font-weight:700}' +
-        '#demoBanner span.ltr{direction:ltr;display:inline-block;opacity:.75;font-size:12px;margin-right:8px}';
+        '#demoBanner span.ltr{direction:ltr;display:inline-block;opacity:.75;font-size:12px;margin-right:8px}' +
+        '@media (max-width:520px){#demoBanner{font-size:11.5px;padding:6px 10px;line-height:1.35}' +
+        '#demoBanner .banner-long{display:none}#demoBanner span.ltr{font-size:11px;margin-right:0}}';
       document.head.appendChild(style);
       var bar = document.createElement('div');
       bar.id = 'demoBanner';
-      bar.innerHTML = '<b>نسخة تجريبية ببيانات وهمية</b> — الشاشات حقيقية، مفيش قاعدة بيانات ولا حجز فعلي ' +
+      bar.innerHTML = '<b>نسخة تجريبية ببيانات وهمية</b><span class="banner-long"> — الشاشات حقيقية، مفيش قاعدة بيانات ولا حجز فعلي </span> ' +
         '<span class="ltr">Demo with sample data</span>';
       document.body.appendChild(bar);
-      document.body.style.paddingBottom = '56px';
+      // keep the page's last line reachable: the bar is fixed and grows when the
+      // text wraps on a narrow screen
+      var fitBanner = function () {
+        document.body.style.paddingBottom = (bar.offsetHeight + 10) + 'px';
+      };
+      fitBanner();
+      window.addEventListener('resize', fitBanner);
+      window.addEventListener('orientationchange', function () { setTimeout(fitBanner, 200); });
     }
 
     /* placeholder links in his app (social icons, privacy/terms/faq, newsletter) */

@@ -6,11 +6,26 @@
   /* decorative cut-outs positioned hundreds of pixels off to the side */
   .sayed, .hhmad, .ah6666 { display: none !important; }
 
+  /* the blue rounded shape behind the services block was 50px wider than the screen */
+  .services-section { overflow: hidden; }
+  .services-right .bag-shape { left: 0; }
+
   /* doctors grid is three fixed columns on desktop */
   .container { grid-template-columns: 1fr !important; width: 92% !important;
                gap: 18px !important; padding: 40px 0 !important; }
-  .container .card { padding: 24px !important; }
+  /* the doctor cards had a fixed 300px height with overflow hidden, so the last
+     line of a card could be cut off on a phone */
+  .container .card { padding: 24px !important; width: auto !important;
+                     height: auto !important; min-height: 300px; }
   .page-header h1 { font-size: 2.6rem !important; }
+
+  /* the dashboard headers (logo + greeting + two buttons) were squeezed into
+     one row at phone width and the greeting wrapped onto three lines */
+  body > .header { flex-wrap: wrap; gap: 10px; padding: 12px 14px; }
+  body > .header h1 { font-size: 17px; }
+  body > .header .header-right { width: 100%; justify-content: space-between; gap: 8px; }
+  body > .header .header-right span { font-size: 12px !important; white-space: nowrap; }
+  body > .header a { font-size: 12px; padding: 6px 10px; }
 }
 
 /* booking page: .left-side is a fixed 600px column on desktop */
@@ -20,4 +35,18 @@
                             margin: 0 !important; padding: 0 !important; height: auto !important; }
   .side-panel { border-radius: 16px 16px 0 0; }
   .form-panel { border-radius: 0 0 16px 16px; }
+}
+
+/* Touch screens never hover, so the doctors page "Book Appointment" overlay never
+   appeared and a card looked like a plain photo. On touch it becomes a normal line
+   inside the card instead of an overlay. */
+@media (hover: none) {
+  .card .book-overlay {
+    position: static;
+    opacity: 1;
+    background: none;
+    color: #2563eb;
+    padding: 8px 0 0;
+    font-size: 0.85rem;
+  }
 }

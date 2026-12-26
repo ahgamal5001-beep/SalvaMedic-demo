@@ -787,3 +787,55 @@ h2{
   color: #eaa42b;
 }
 
+
+/* ---- Phone layout pass (demo): one service card per row, readable text ---- */
+@media (max-width: 768px) {
+  .services-container {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+  .cards-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    width: 100%;
+    max-width: 100%;
+    margin: 24px 0 0;
+  }
+  .service-card {
+    width: auto !important;
+    max-width: 100%;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .service-card h3 { font-size: 19px; }
+  .service-card p { font-size: 14px; line-height: 1.6; }
+  .icon-box { margin-bottom: 14px; }
+  .stats-container {
+    width: auto !important;
+    max-width: 100%;
+    margin: 20px 12px;
+    padding: 20px 12px;
+    gap: 16px;
+    box-sizing: border-box;
+  }
+  .stat-box {
+    width: 100% !important;
+    max-width: 100%;
+    height: auto;
+    padding: 22px 16px;
+    box-sizing: border-box;
+  }
+  .sec-doctor {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 12px;
+    box-sizing: border-box;
+  }
+}
