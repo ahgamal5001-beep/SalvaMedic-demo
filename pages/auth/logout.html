@@ -5,8 +5,64 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Logout - SalvaMedic</title>
     <link rel="icon" href="../../img/logo.jpg" type="image/jpeg" />
+    <link rel="stylesheet" href="../../css/site-nav.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body style="font-family:'Segoe UI',Tahoma,sans-serif;background:#f0f4ff;text-align:center;padding:60px 20px;color:#1e293b">
+
+<!-- site nav bar: same markup as the home page -->
+<header class="header site-nav-bar">
+  <div class="nav-container">
+    <div class="logo">
+      <img src="../../img/logo.jpg" alt="SalvaMedic Logo">
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-menu" id="navMenu">
+      <ul class="nav-links">
+        <li><a href="../../pages/booking/book_appointment.html">Book</a></li>
+        <li><a href="../../pages/about/about.html">About Us</a></li>
+        <li><a href="../../pages/services/services.html">Services</a></li>
+        <li><a href="../../pages/services/bot/medical_app_enhanced.html">AI Assistant</a></li>
+        <li><a href="../../pages/doctors/doctors.html">Doctors</a></li>
+        <li><a href="../../pages/contact/index.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="profile-wrapper" id="profileWrap" style="display:none">
+        <button class="icon-btn profile" id="profileBtn">
+          <i class="fas fa-user"></i>
+        </button>
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="dropdown-info">
+            <div class="dropdown-avatar"><i class="fas fa-user"></i></div>
+            <div>
+              <p class="dropdown-name" id="ddName"></p>
+              <p class="dropdown-email" id="ddEmail"></p>
+            </div>
+          </div>
+          <hr class="dropdown-divider">
+          <a href="../../pages/patient/dashboard.html" class="dropdown-item">
+            <i class="fas fa-th-large"></i> My Dashboard
+          </a>
+          <a href="../../pages/booking/book_appointment.html" class="dropdown-item">
+            <i class="fas fa-calendar-check"></i> Book Appointment
+          </a>
+          <a href="../../pages/auth/logout.html" class="dropdown-item logout">
+            <i class="fas fa-right-from-bracket"></i> Logout
+          </a>
+        </div>
+      </div>
+      <button class="icon-btn profile" id="loginBtn">
+        <a href="../../pages/auth/login.html" style="color:white">
+          <i class="fas fa-user"></i>
+        </a>
+      </button>
+    </div>
+  </div>
+</header>
+
     <p>تم تسجيل الخروج — Logging out...</p>
     <script src="../../js/demo.js"></script>
     <script>

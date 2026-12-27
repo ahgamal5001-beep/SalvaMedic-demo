@@ -12,7 +12,7 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, sans-serif;
-            background: #f0f4ff;
+            background: linear-gradient(135deg, #F8FAFC 0%, #E0E7FF 100%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -20,7 +20,7 @@
 
         /* Header */
         .chat-header {
-            background: linear-gradient(90deg, #1f2278, #2c5aa0);
+            background: linear-gradient(90deg, #1E40AF, #2563EB);
             color: white;
             padding: 14px 20px;
             display: flex;
@@ -84,8 +84,8 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 14px; flex-shrink: 0;
         }
-        .bubble-wrap.bot  .bubble-avatar { background: #dbeafe; color: #2c5aa0; }
-        .bubble-wrap.user .bubble-avatar { background: #e0e7ff; color: #4338ca; }
+        .bubble-wrap.bot  .bubble-avatar { background: #dbeafe; color: #2563EB; }
+        .bubble-wrap.user .bubble-avatar { background: #e0e7ff; color: #1E40AF; }
 
         .bubble-col { display: flex; flex-direction: column; max-width: 78%; }
 
@@ -103,7 +103,7 @@
             box-shadow: 0 1px 6px rgba(0,0,0,0.08);
         }
         .bubble-wrap.user .bubble {
-            background: linear-gradient(135deg, #2c5aa0, #1d4ed8);
+            background: linear-gradient(135deg, #2563EB, #1E40AF);
             color: white;
             border-radius: 18px 18px 4px 18px;
         }
@@ -143,9 +143,9 @@
             margin-top: 10px;
         }
         .chronic-chip {
-            background: #f0f4ff;
-            border: 1.5px solid #2c5aa0;
-            color: #2c5aa0;
+            background: #F8FAFC;
+            border: 1.5px solid #2563EB;
+            color: #2563EB;
             border-radius: 20px;
             padding: 6px 14px;
             font-size: 13px;
@@ -154,9 +154,9 @@
             font-family: inherit;
         }
         .chronic-chip:hover,
-        .chronic-chip.selected { background: #2c5aa0; color: white; }
+        .chronic-chip.selected { background: #2563EB; color: white; }
         .chronic-done-btn {
-            background: #1f2278;
+            background: #1E40AF;
             color: white;
             border: none;
             border-radius: 20px;
@@ -167,7 +167,7 @@
             transition: 0.2s;
             margin-top: 4px;
         }
-        .chronic-done-btn:hover { background: #2c5aa0; }
+        .chronic-done-btn:hover { background: #2563EB; }
 
         /* Quick replies */
         .quick-replies {
@@ -177,16 +177,16 @@
         }
         .quick-chip {
             background: white;
-            border: 1.5px solid #2c5aa0;
-            color: #2c5aa0; border-radius: 20px;
+            border: 1.5px solid #2563EB;
+            color: #2563EB; border-radius: 20px;
             padding: 7px 15px; font-size: 13px;
             cursor: pointer; transition: 0.2s; font-family: inherit;
         }
-        .quick-chip:hover { background: #2c5aa0; color: white; }
+        .quick-chip:hover { background: #2563EB; color: white; }
 
         /* Book CTA */
         .book-cta {
-            background: linear-gradient(135deg, #1f2278, #2c5aa0);
+            background: linear-gradient(135deg, #1E40AF, #2563EB);
             border-radius: 14px;
             padding: 14px 18px;
             display: flex; align-items: center;
@@ -196,12 +196,12 @@
         @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
         .book-cta p { font-size: 13px; color: rgba(255,255,255,0.9); margin: 0; }
         .book-cta a {
-            background: white; color: #1f2278;
+            background: white; color: #1E40AF;
             border-radius: 10px; padding: 8px 16px;
             font-size: 13px; font-weight: 700;
             text-decoration: none; white-space: nowrap; flex-shrink: 0;
         }
-        .book-cta a:hover { background: #f0f4ff; }
+        .book-cta a:hover { background: #F8FAFC; }
 
         /* Disclaimer */
         .disclaimer {
@@ -228,7 +228,7 @@
             max-height: 100px; overflow-y: auto;
             transition: border-color 0.2s; direction: rtl; line-height: 1.6;
         }
-        #msgInput:focus { border-color: #2c5aa0; }
+        #msgInput:focus { border-color: #2563EB; }
         #msgInput::placeholder { color: #bbb; }
 
         .send-btn {
@@ -236,7 +236,7 @@
             border-radius: 50%; border: none; cursor: pointer;
             display: flex; align-items: center; justify-content: center;
             font-size: 16px; flex-shrink: 0;
-            background: linear-gradient(135deg, #2c5aa0, #1d4ed8);
+            background: linear-gradient(135deg, #2563EB, #1E40AF);
             color: white; transition: 0.2s;
         }
         .send-btn:hover { opacity: 0.88; }
@@ -282,8 +282,63 @@
     </style>
 <link rel="stylesheet" href="../../../css/demo-mobile.css">
 <script src="../../../js/demo.js"></script>
+    <link rel="stylesheet" href="../../../css/site-nav.css">
 </head>
 <body>
+
+
+<!-- site nav bar: same markup as the home page -->
+<header class="header site-nav-bar">
+  <div class="nav-container">
+    <div class="logo">
+      <img src="../../../img/logo.jpg" alt="SalvaMedic Logo">
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-menu" id="navMenu">
+      <ul class="nav-links">
+        <li><a href="../../../pages/booking/book_appointment.html">Book</a></li>
+        <li><a href="../../../pages/about/about.html">About Us</a></li>
+        <li><a href="../../../pages/services/services.html">Services</a></li>
+        <li><a href="../../../pages/services/bot/medical_app_enhanced.html">AI Assistant</a></li>
+        <li><a href="../../../pages/doctors/doctors.html">Doctors</a></li>
+        <li><a href="../../../pages/contact/index.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="profile-wrapper" id="profileWrap" style="display:none">
+        <button class="icon-btn profile" id="profileBtn">
+          <i class="fas fa-user"></i>
+        </button>
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="dropdown-info">
+            <div class="dropdown-avatar"><i class="fas fa-user"></i></div>
+            <div>
+              <p class="dropdown-name" id="ddName"></p>
+              <p class="dropdown-email" id="ddEmail"></p>
+            </div>
+          </div>
+          <hr class="dropdown-divider">
+          <a href="../../../pages/patient/dashboard.html" class="dropdown-item">
+            <i class="fas fa-th-large"></i> My Dashboard
+          </a>
+          <a href="../../../pages/booking/book_appointment.html" class="dropdown-item">
+            <i class="fas fa-calendar-check"></i> Book Appointment
+          </a>
+          <a href="../../../pages/auth/logout.html" class="dropdown-item logout">
+            <i class="fas fa-right-from-bracket"></i> Logout
+          </a>
+        </div>
+      </div>
+      <button class="icon-btn profile" id="loginBtn">
+        <a href="../../../pages/auth/login.html" style="color:white">
+          <i class="fas fa-user"></i>
+        </a>
+      </button>
+    </div>
+  </div>
+</header>
 
 <div class="chat-header">
     <div class="bot-avatar"><i class="fas fa-user-md"></i></div>
